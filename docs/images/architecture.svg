@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="795.6pt" height="469.008pt" viewBox="0 0 795.6 469.008" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-18T19:35:24.353396</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 469.008 
+L 795.6 469.008 
+L 795.6 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 22.824 164.6496 
+L 181.296 164.6496 
+Q 187.992 164.6496 187.992 157.9968 
+L 187.992 67.0752 
+Q 187.992 60.4224 181.296 60.4224 
+L 22.824 60.4224 
+Q 16.128 60.4224 16.128 67.0752 
+L 16.128 157.9968 
+Q 16.128 164.6496 22.824 164.6496 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #ffffff; stroke: #24292f; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 22.824 292.1616 
+L 181.296 292.1616 
+Q 187.992 292.1616 187.992 285.5088 
+L 187.992 194.5872 
+Q 187.992 187.9344 181.296 187.9344 
+L 22.824 187.9344 
+Q 16.128 187.9344 16.128 194.5872 
+L 16.128 285.5088 
+Q 16.128 292.1616 22.824 292.1616 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #ffffff; stroke: #7b42bc; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 22.824 430.7616 
+L 181.296 430.7616 
+Q 187.992 430.7616 187.992 424.1088 
+L 187.992 322.0992 
+Q 187.992 315.4464 181.296 315.4464 
+L 22.824 315.4464 
+Q 16.128 315.4464 16.128 322.0992 
+L 16.128 424.1088 
+Q 16.128 430.7616 22.824 430.7616 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #ffffff; stroke: #ee0000; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 234.864 447.3936 
+L 772.776 447.3936 
+Q 779.472 447.3936 779.472 440.7408 
+L 779.472 55.9872 
+Q 779.472 49.3344 772.776 49.3344 
+L 234.864 49.3344 
+Q 228.168 49.3344 228.168 55.9872 
+L 228.168 440.7408 
+Q 228.168 447.3936 234.864 447.3936 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #f3f9fe; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #0078d4; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 257.184 430.7616 
+L 750.456 430.7616 
+Q 757.152 430.7616 757.152 424.1088 
+L 757.152 89.2512 
+Q 757.152 82.5984 750.456 82.5984 
+L 257.184 82.5984 
+Q 250.488 82.5984 250.488 89.2512 
+L 250.488 424.1088 
+Q 250.488 430.7616 257.184 430.7616 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #ffffff; stroke: #0078d4; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 279.504 414.1296 
+L 605.376 414.1296 
+Q 612.072 414.1296 612.072 407.4768 
+L 612.072 128.0592 
+Q 612.072 121.4064 605.376 121.4064 
+L 279.504 121.4064 
+Q 272.808 121.4064 272.808 128.0592 
+L 272.808 407.4768 
+Q 272.808 414.1296 279.504 414.1296 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #eaf4fc; stroke: #2b88d8; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 301.824 242.2656 
+L 426.816 242.2656 
+Q 433.512 242.2656 433.512 235.6128 
+L 433.512 161.3232 
+Q 433.512 154.6704 426.816 154.6704 
+L 301.824 154.6704 
+Q 295.128 154.6704 295.128 161.3232 
+L 295.128 235.6128 
+Q 295.128 242.2656 301.824 242.2656 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #ffffff; stroke: #d13438; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 458.064 242.2656 
+L 583.056 242.2656 
+Q 589.752 242.2656 589.752 235.6128 
+L 589.752 161.3232 
+Q 589.752 154.6704 583.056 154.6704 
+L 458.064 154.6704 
+Q 451.368 154.6704 451.368 161.3232 
+L 451.368 235.6128 
+Q 451.368 242.2656 458.064 242.2656 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #ffffff; stroke: #0078d4; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 301.824 397.4976 
+L 583.056 397.4976 
+Q 589.752 397.4976 589.752 390.8448 
+L 589.752 266.6592 
+Q 589.752 260.0064 583.056 260.0064 
+L 301.824 260.0064 
+Q 295.128 260.0064 295.128 266.6592 
+L 295.128 390.8448 
+Q 295.128 397.4976 301.824 397.4976 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #ffffff; stroke: #0078d4; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 636.624 242.2656 
+L 739.296 242.2656 
+Q 745.992 242.2656 745.992 235.6128 
+L 745.992 161.3232 
+Q 745.992 154.6704 739.296 154.6704 
+L 636.624 154.6704 
+Q 629.928 154.6704 629.928 161.3232 
+L 629.928 235.6128 
+Q 629.928 242.2656 636.624 242.2656 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #ffffff; stroke: #107c10; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 102.06 164.43006 
+Q 102.06 174.628615 102.06 183.038315 
+" clip-path="url(#pba50cdd355)" style="fill: none; stroke: #24292f; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 104.86 177.438315 
+L 102.06 183.038315 
+L 99.26 177.438315 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #24292f; stroke: #24292f; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 191.109924 240.048 
+Q 230.682054 240.048 268.46533 240.048 
+" clip-path="url(#pba50cdd355)" style="fill: none; stroke: #7b42bc; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 262.86533 237.248 
+L 268.46533 240.048 
+L 262.86533 242.848 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #7b42bc; stroke: #7b42bc; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 191.106654 373.104 
+Q 241.838994 373.104 290.782479 373.104 
+" clip-path="url(#pba50cdd355)" style="fill: none; stroke: #ee0000; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 285.182479 370.304 
+L 290.782479 373.104 
+L 285.182479 375.904 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #ee0000; stroke: #ee0000; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 592.30782 201.24 
+Q 609.836801 201.24 625.576929 201.24 
+" clip-path="url(#pba50cdd355)" style="fill: none; stroke: #107c10; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 619.976929 198.44 
+L 625.576929 201.24 
+L 619.976929 204.04 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #107c10; stroke: #107c10; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 687.96 244.262848 
+Q 687.96 257.785668 687.96 269.519634 
+" clip-path="url(#pba50cdd355)" style="fill: none; stroke: #107c10; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 690.76 263.919634 
+L 687.96 269.519634 
+L 685.16 263.919634 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #107c10; stroke: #107c10; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 520.56 244.267044 
+Q 520.56 250.860414 520.56 255.66493 
+" clip-path="url(#pba50cdd355)" style="fill: none; stroke: #0078d4; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 523.36 250.06493 
+L 520.56 255.66493 
+L 517.76 250.06493 
+z
+" clip-path="url(#pba50cdd355)" style="fill: #0078d4; stroke: #0078d4; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 436.068501 198.468 
+Q 442.440528 198.468 448.812556 198.468 
+" clip-path="url(#pba50cdd355)" style="fill: none; stroke: #d13438; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="397.8" y="30.4455" transform="rotate(-0 397.8 30.4455)">Azure Private Windows VM  —  Terraform + Ansible</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #24292f" x="25.056" y="79.868681" transform="rotate(-0 25.056 79.868681)">GitHub Actions CI</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="94.980994" transform="rotate(-0 25.056 94.980994)">fmt · validate · terraform test</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="108.286594" transform="rotate(-0 25.056 108.286594)">tflint · checkov (SARIF)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="121.592194" transform="rotate(-0 25.056 121.592194)">ansible-lint</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="134.897794" transform="rotate(-0 25.056 134.897794)">OIDC plan → Azure (no secrets)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #7b42bc" x="25.056" y="207.380681" transform="rotate(-0 25.056 207.380681)">Terraform</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="222.492994" transform="rotate(-0 25.056 222.492994)">root: private-windows-vm</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="235.798594" transform="rotate(-0 25.056 235.798594)">module: network</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="249.104194" transform="rotate(-0 25.056 249.104194)">safety switch: enable_deployment</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="262.409794" transform="rotate(-0 25.056 262.409794)">env/*.tfvars · remote state</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ee0000" x="25.056" y="334.892681" transform="rotate(-0 25.056 334.892681)">Ansible control node</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="350.004994" transform="rotate(-0 25.056 350.004994)">VPN / jump box / runner in VNet</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="363.310594" transform="rotate(-0 25.056 363.310594)">playbook: ansible-windows-config</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="376.616194" transform="rotate(-0 25.056 376.616194)">role: java_21_config</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="25.056" y="389.921794" transform="rotate(-0 25.056 389.921794)">install · verify · rollback</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0078d4" x="237.096" y="69.540525" transform="rotate(-0 237.096 69.540525)">Azure subscription</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0078d4" x="259.416" y="101.663939" transform="rotate(-0 259.416 101.663939)">Resource group  (create or reuse)</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #2b88d8" x="281.736" y="140.092837" transform="rotate(-0 281.736 140.092837)">VNet 10.20.0.0/16  ›  Subnet 10.20.1.0/24</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #d13438" x="304.056" y="174.115822" transform="rotate(-0 304.056 174.115822)">NSG (on NIC)</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="304.056" y="188.849072" transform="rotate(-0 304.056 188.849072)">allow 3389 / 5986 from</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="304.056" y="202.154672" transform="rotate(-0 304.056 202.154672)">approved CIDRs only</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="304.056" y="215.460272" transform="rotate(-0 304.056 215.460272)">deny VNet inbound (4000)</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0078d4" x="460.296" y="174.115822" transform="rotate(-0 460.296 174.115822)">NIC</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="460.296" y="188.849072" transform="rotate(-0 460.296 188.849072)">private IP only</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="460.296" y="202.154672" transform="rotate(-0 460.296 202.154672)">no public IP</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="460.296" y="215.460272" transform="rotate(-0 460.296 215.460272)">dynamic or static</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0078d4" x="304.056" y="279.452681" transform="rotate(-0 304.056 279.452681)">Windows Server 2022 VM</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="304.056" y="294.185072" transform="rotate(-0 304.056 294.185072)">Trusted Launch: Secure Boot + vTPM</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="304.056" y="307.490672" transform="rotate(-0 304.056 307.490672)">System-assigned managed identity</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="304.056" y="320.796272" transform="rotate(-0 304.056 320.796272)">Managed boot diagnostics</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="304.056" y="334.101872" transform="rotate(-0 304.056 334.101872)">CustomScript ext → WinRM HTTPS :5986</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="304.056" y="347.407472" transform="rotate(-0 304.056 347.407472)">Daily auto-shutdown</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="304.056" y="360.713072" transform="rotate(-0 304.056 360.713072)">Java 21 (Temurin) via Ansible</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #107c10" x="638.856" y="174.115822" transform="rotate(-0 638.856 174.115822)">NAT gateway</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="638.856" y="188.849072" transform="rotate(-0 638.856 188.849072)">outbound only</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="638.856" y="202.154672" transform="rotate(-0 638.856 202.154672)">Standard public IP</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #107c10" transform="translate(670.091484 286.88066)">Internet</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #107c10" transform="translate(653.514609 297.683121)">(JDK download)</text>
+   </g>
+   <g id="text_39">
+    <g id="patch_19">
+     <path d="M 110.745117 181.004132 
+L 171.494883 181.004132 
+Q 173.619883 181.004132 173.619883 178.879132 
+L 173.619883 170.378468 
+Q 173.619883 168.253468 171.494883 168.253468 
+L 110.745117 168.253468 
+Q 108.620117 168.253468 108.620117 170.378468 
+L 108.620117 178.879132 
+Q 108.620117 181.004132 110.745117 181.004132 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #24292f" x="141.12" y="176.83714" transform="rotate(-0 141.12 176.83714)">validate / plan</text>
+   </g>
+   <g id="text_40">
+    <g id="patch_20">
+     <path d="M 209.12818 237.552932 
+L 252.22982 237.552932 
+Q 254.35482 237.552932 254.35482 235.427932 
+L 254.35482 226.927268 
+Q 254.35482 224.802268 252.22982 224.802268 
+L 209.12818 224.802268 
+Q 207.00318 224.802268 207.00318 226.927268 
+L 207.00318 235.427932 
+Q 207.00318 237.552932 209.12818 237.552932 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7b42bc" x="230.679" y="233.38594" transform="rotate(-0 230.679 233.38594)">provisions</text>
+   </g>
+   <g id="text_41">
+    <g id="patch_21">
+     <path d="M 200.144508 403.171792 
+L 283.533492 403.171792 
+Q 285.658492 403.171792 285.658492 401.046792 
+L 285.658492 380.642808 
+Q 285.658492 378.517808 283.533492 378.517808 
+L 200.144508 378.517808 
+Q 198.019508 378.517808 198.019508 380.642808 
+L 198.019508 401.046792 
+Q 198.019508 403.171792 200.144508 403.171792 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #ee0000" transform="translate(200.144508 387.95231)">WinRM HTTPS 5986</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #ee0000" transform="translate(230.028648 398.15397)">NTLM</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pba50cdd355">
+   <rect x="7.2" y="7.2" width="781.2" height="454.608"/>
+  </clipPath>
+ </defs>
+</svg>
