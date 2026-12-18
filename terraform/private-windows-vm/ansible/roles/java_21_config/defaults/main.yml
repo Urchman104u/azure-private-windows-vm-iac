@@ -1,0 +1,21 @@
+---
+# Installer source. Default is the Eclipse Temurin (Adoptium) latest JDK 21 MSI.
+# For locked-down networks, point this at an internal mirror or a storage SAS URL.
+java_21_installer_url: "https://api.adoptium.net/v3/installer/latest/21/ga/windows/x64/jdk/hotspot/normal/eclipse?project=jdk"
+
+# Optional SHA-256 checksum of the MSI. Recommended when pinning a specific build.
+java_21_installer_checksum: ""
+
+java_21_download_directory: 'C:\Temp\java21'
+java_21_installer_path: '{{ java_21_download_directory }}\jdk-21-x64.msi'
+java_21_install_dir: 'C:\Program Files\Java\jdk-21'
+
+# MSI features: core JDK, PATH entry, .jar association, JAVA_HOME.
+java_21_msi_features: "FeatureMain,FeatureEnvironment,FeatureJarFileRunWith,FeatureJavaHome"
+
+java_21_set_java_home: true
+java_21_cleanup_installer: false
+java_21_reboot_after_change: false
+
+# Rollback flag (overridden by vars/vars.yml or -e rollback=true).
+rollback: false

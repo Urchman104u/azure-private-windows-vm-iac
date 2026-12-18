@@ -1,0 +1,7 @@
+# Copy to dev.azurerm.tfbackend (git-ignored), fill in, then:
+#   terraform init -backend-config=backend-config/dev.azurerm.tfbackend
+resource_group_name  = "rg-tfstate"
+storage_account_name = "sttfstate<unique-suffix>"
+container_name       = "tfstate"
+key                  = "private-windows-vm/dev.terraform.tfstate"
+use_azuread_auth     = true

@@ -1,0 +1,32 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Real backend configs and private variable files (commit only *.example / placeholder files)
+*.tfbackend
+!*.tfbackend.example
+*.auto.tfvars
+secrets.tfvars
+*.secret.tfvars
+
+# Ansible
+*.retry
+.vault_pass*
+
+# Local environment / IDE
+.env
+.idea/
+.vscode/
+*.iml
+.DS_Store

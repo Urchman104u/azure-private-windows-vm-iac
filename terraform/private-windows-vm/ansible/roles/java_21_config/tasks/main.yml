@@ -1,0 +1,137 @@
+---
+# ---------------------------------------------------------------------------
+# Input validation
+# ---------------------------------------------------------------------------
+- name: Ensure rollback variable is set to a valid value
+  ansible.builtin.assert:
+    that:
+      - rollback | string | lower in ["true", "false"]
+    fail_msg: "Invalid value for 'rollback'. It must be true or false."
+
+- name: Ensure java_21_installer_url is defined and non-empty
+  ansible.builtin.assert:
+    that:
+      - java_21_installer_url is defined
+      - java_21_installer_url | length > 0
+    fail_msg: "The 'java_21_installer_url' variable must be defined and non-empty."
+
+# ---------------------------------------------------------------------------
+# Install path (rollback = false)
+# ---------------------------------------------------------------------------
+- name: Install and configure Java 21
+  when: not (rollback | bool)
+  tags: [java.setup]
+  block:
+    - name: Create directory for Java 21 MSI
+      ansible.windows.win_file:
+        path: "{{ java_21_download_directory }}"
+        state: directory
+      tags: [java.directory]
+
+    - name: Download Java 21 MSI
+      ansible.windows.win_get_url:
+        url: "{{ java_21_installer_url }}"
+        dest: "{{ java_21_installer_path }}"
+        checksum: "{{ java_21_installer_checksum | default(omit, true) }}"
+        checksum_algorithm: sha256
+        force: false
+      tags: [java.download]
+
+    - name: Install Java 21 MSI
+      ansible.windows.win_package:
+        path: "{{ java_21_installer_path }}"
+        state: present
+        arguments: >-
+          ADDLOCAL={{ java_21_msi_features }}
+          INSTALLDIR="{{ java_21_install_dir }}"
+        creates_path: '{{ java_21_install_dir }}\bin\java.exe'
+      register: java_21_install_result
+      notify: Reboot Windows host
+      tags: [java.install]
+
+    - name: Set JAVA_HOME (machine scope)
+      ansible.windows.win_environment:
+        name: JAVA_HOME
+        value: "{{ java_21_install_dir }}"
+        level: machine
+        state: present
+      when: java_21_set_java_home | bool
+      tags: [java.env]
+
+    - name: Ensure Java 21 bin directory is on the machine PATH
+      ansible.windows.win_path:
+        elements: '{{ java_21_install_dir }}\bin'
+        scope: machine
+        state: present
+      tags: [java.env]
+
+    - name: Check installed Java version
+      ansible.windows.win_command: '"{{ java_21_install_dir }}\bin\java.exe" -version'
+      register: java_21_version_check
+      changed_when: false
+      tags: [java.verify]
+
+    - name: Assert Java 21 is installed
+      ansible.builtin.assert:
+        that:
+          - "'version \"21' in java_21_version_check.stderr"
+        fail_msg: "Java 21 verification failed: {{ java_21_version_check.stderr }}"
+        success_msg: "{{ java_21_version_check.stderr_lines | first }}"
+      tags: [java.verify]
+
+    - name: Remove installer after successful install
+      ansible.windows.win_file:
+        path: "{{ java_21_installer_path }}"
+        state: absent
+      when: java_21_cleanup_installer | bool
+      tags: [java.cleanup]
+
+# ---------------------------------------------------------------------------
+# Rollback path (rollback = true)
+# ---------------------------------------------------------------------------
+- name: Roll back Java 21
+  when: rollback | bool
+  tags: [java.rollback]
+  block:
+    - name: Check whether the MSI is still cached locally
+      ansible.windows.win_stat:
+        path: "{{ java_21_installer_path }}"
+      register: java_21_msi_stat
+
+    - name: Create directory for Java 21 MSI (rollback)
+      ansible.windows.win_file:
+        path: "{{ java_21_download_directory }}"
+        state: directory
+      when: not java_21_msi_stat.stat.exists
+
+    - name: Re-download MSI so the product code can be resolved
+      ansible.windows.win_get_url:
+        url: "{{ java_21_installer_url }}"
+        dest: "{{ java_21_installer_path }}"
+        checksum: "{{ java_21_installer_checksum | default(omit, true) }}"
+        checksum_algorithm: sha256
+      when: not java_21_msi_stat.stat.exists
+
+    - name: Uninstall Java 21
+      ansible.windows.win_package:
+        path: "{{ java_21_installer_path }}"
+        state: absent
+      notify: Reboot Windows host
+
+    - name: Remove JAVA_HOME
+      ansible.windows.win_environment:
+        name: JAVA_HOME
+        level: machine
+        state: absent
+      when: java_21_set_java_home | bool
+
+    - name: Remove Java 21 bin directory from PATH
+      ansible.windows.win_path:
+        elements: '{{ java_21_install_dir }}\bin'
+        scope: machine
+        state: absent
+
+    - name: Remove Java 21 download directory
+      ansible.windows.win_file:
+        path: "{{ java_21_download_directory }}"
+        state: absent

@@ -1,0 +1,28 @@
+---
+- name: Configure Windows instance
+  hosts: windows
+  gather_facts: true
+
+  vars_files:
+    - vars/vars.yml
+
+  pre_tasks:
+    - name: Validate target and common variables
+      ansible.builtin.assert:
+        that:
+          - ansible_os_family == "Windows"
+          - env is defined
+          - env | length > 0
+          - env in ["dev", "uat", "prod"]
+          - rollback | string | lower in ["true", "false"]
+          - java_21_config_enabled | string | lower in ["true", "false"]
+        fail_msg: >-
+          The target must be Windows, env must be one of dev/uat/prod, and
+          rollback and java_21_config_enabled must be booleans.
+        success_msg: "Pre-flight checks passed for {{ inventory_hostname }} ({{ env }})."
+
+  tasks:
+    - name: Apply Java 21 configuration
+      ansible.builtin.include_role:
+        name: java_21_config
+      when: java_21_config_enabled | bool

@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform fmt & validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform/private-windows-vm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.13"
+      - name: Format check
+        run: terraform fmt -check -recursive ../
+      - name: Init (no backend)
+        run: terraform init -backend=false -input=false
+      - name: Validate
+        run: terraform validate
+
+  ansible:
+    name: Ansible lint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform/private-windows-vm/ansible
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tooling
+        run: pip install ansible-core ansible-lint pywinrm
+      - name: Install collections
+        run: ansible-galaxy collection install -r requirements.yml
+      - name: Syntax check
+        run: ansible-playbook -i hosts-dev.ini ansible-windows-config.yml --syntax-check
+      - name: Lint
+        run: ansible-lint ansible-windows-config.yml

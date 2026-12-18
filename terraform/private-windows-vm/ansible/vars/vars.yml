@@ -1,0 +1,10 @@
+---
+# Common variables for every environment.
+# NOTE: vars_files override inventory vars, so per-environment values such as
+# "env" live in the hosts-<env>.ini files, not here.
+
+# Feature toggle for the Java 21 role.
+java_21_config_enabled: true
+
+# Set to true (or pass -e rollback=true) to uninstall Java 21.
+rollback: false

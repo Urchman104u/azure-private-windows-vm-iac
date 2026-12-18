@@ -1,0 +1,6 @@
+---
+- name: Reboot Windows host
+  ansible.windows.win_reboot:
+    reboot_timeout: 900
+    msg: "Reboot initiated by Ansible after Java 21 change"
+  when: java_21_reboot_after_change | bool
