@@ -12,6 +12,9 @@ This guide explains what the project does, how each part works, and the design c
 
 ## 2. Architecture
 
+![Architecture](images/architecture.svg)
+
+
 ```
                     ┌──────────────────────────── Azure subscription ───────────────────────────┐
                     │  Resource group (created or existing)                                     │
@@ -58,6 +61,10 @@ Keeping these stages apart is a common best practice. Terraform handles cloud re
 | `terraform/private-windows-vm/backend-config/*.example` | Template for remote state in Azure Blob |
 | `terraform/private-windows-vm/scripts/enable-winrm-https.ps1` | Bootstrap script run inside the VM |
 | `terraform/private-windows-vm/ansible/` | Everything Ansible needs: config, inventories, vars, playbook and role |
+| `terraform/private-windows-vm/tests/main.tftest.hcl` | Offline unit tests with mocked providers |
+| `.github/workflows/terraform-plan.yml` + `docs/OIDC_SETUP.md` | Keyless (OIDC) `terraform plan` against Azure |
+| `.tflint.hcl`, `.checkov.yaml`, `.pre-commit-config.yaml`, `.terraform-docs.yml` | Lint, security scan, git hooks and doc generation config |
+| `.github/dependabot.yml`, `.gitattributes`, `CHANGELOG.md`, `LICENSE` | Maintenance, line endings, release history, licence |
 
 ---
 
@@ -284,18 +291,47 @@ cd .. && terraform destroy -var-file=env/dev.tfvars
 
 ---
 
-## 7. CI pipeline (`.github/workflows/ci.yml`)
+## 7. Quality gates and CI/CD
 
-| Job | Steps |
+### 7.1 `ci.yml` (runs on every push to `main` and every pull request)
+
+| Job | Steps | What it proves |
+|---|---|---|
+| `terraform` | `fmt -check` → `init -backend=false` → `validate` → **`terraform test`** | Code is formatted, valid and behaves as designed |
+| `tflint` | `tflint --init` → `tflint --recursive` (terraform recommended preset + azurerm ruleset) | Best practices, invalid VM sizes, unused code |
+| `checkov` | Static security scan → SARIF uploaded to the **Security** tab | Security posture. Intentional exceptions are documented in `.checkov.yaml` |
+| `ansible` | collections → `--syntax-check` → `ansible-lint` | Playbook and role quality |
+
+Permissions are least-privilege (`contents: read`). Only the Checkov job gets `security-events: write`.
+
+### 7.2 Unit tests: `tests/main.tftest.hcl`
+
+`terraform test` (Terraform 1.7+) runs `plan` against **mocked providers** (`mock_provider "azurerm" {}`), so it needs no Azure account and costs nothing. There are 12 `run` blocks:
+
+| Group | Tests |
 |---|---|
-| `terraform` | checkout → set up Terraform 1.13 → `fmt -check -recursive` → `init -backend=false` → `validate` |
-| `ansible` | checkout → Python 3.12 → install `ansible-core`, `ansible-lint`, `pywinrm` → install collections → `--syntax-check` → `ansible-lint` |
+| Safety switch | Nothing is planned when `enable_deployment = false` |
+| Defaults | 1 VM, RG and network created, Trusted Launch on, tags applied, dynamic IP, no allow rules, deny rule present, password generated, auto-shutdown on |
+| Toggles | CIDRs create allow rules; reuse existing RG/subnet (data sources used, nothing created); supplied password skips generation; auto-shutdown off |
+| Guard rails (`expect_failures`) | Rejects `0.0.0.0/0`, invalid CIDRs, hostnames over 15 characters, unknown environments, reserved usernames and short passwords |
 
-It runs on pushes to `main` and on every pull request. It uses `permissions: contents: read` (least privilege) and needs **no cloud credentials**, because `init -backend=false` and `validate` run offline.
+**Talking point:** "I test the *contract* of the module, meaning what it creates under each input combination and what it refuses. The tests run offline in seconds on every PR."
 
-**Possible next steps:** add `tflint` and `checkov`/`trivy` scanning, then a `plan` job that uses **GitHub OIDC federated credentials** to sign in to Azure without stored secrets. Add an `apply` job with a protected environment that needs manual approval.
+### 7.3 `terraform-plan.yml`: keyless OIDC plan
 
----
+- `permissions: id-token: write` lets the job request a GitHub OIDC token. Azure trusts it through a **federated credential** whose subject is `repo:<owner>/<repo>:environment:dev`.
+- The job uses `ARM_USE_OIDC=true` with the client, tenant and subscription IDs. **No client secret exists.**
+- The identity has only the **Reader** role, so the workflow can plan but never change anything.
+- It is opt-in through the repo variable `AZURE_OIDC_ENABLED`, and the plan is published to the run summary.
+- Setup steps are in `docs/OIDC_SETUP.md`.
+
+### 7.4 Developer workflow
+
+- **pre-commit** runs fmt, validate, tflint, terraform-docs, whitespace and YAML checks, and private-key detection before every commit.
+- **terraform-docs** keeps the input and output tables in the module READMEs in sync with the code.
+- **Dependabot** opens weekly PRs for GitHub Actions and provider updates.
+- **`.gitattributes`** normalizes line endings to LF, so contributions from Windows and Linux stay consistent.
+- **`.terraform.lock.hcl`** is committed so every machine and CI run uses the exact same provider builds.
 
 ## 8. Security summary
 
@@ -335,6 +371,12 @@ State is local by default. For teams, it goes in an Azure Storage blob with Azur
 
 **What are the limitations?**
 The WinRM certificate is self-signed, and the admin password ends up in state. Next steps: store the password in Key Vault, use a CA certificate, add Azure Monitor Agent and Defender for Servers, and run Ansible from CI.
+
+**How do you test Terraform?**
+In layers. `fmt` and `validate` catch syntax problems, TFLint and Checkov catch bad practice and security issues, and `terraform test` with mocked providers checks the module's behaviour and guard rails offline. A scheduled integration stage would then apply to a sandbox, run assertions and destroy everything.
+
+**How does CI authenticate to Azure without secrets?**
+Through OIDC workload identity federation. GitHub issues a short-lived signed token, and Entra ID trusts it because of a federated credential scoped to this repo and environment. There's no secret to leak or rotate.
 
 **How would you scale to many VMs?**
 Change `count = 1` to `for_each` over a map of VM definitions, or move the VM into a module. On the Ansible side, use the `azure.azcollection.azure_rm` dynamic inventory plugin so hosts are discovered by tag.

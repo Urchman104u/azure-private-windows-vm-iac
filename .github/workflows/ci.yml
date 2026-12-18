@@ -10,14 +10,14 @@ permissions:
 
 jobs:
   terraform:
-    name: Terraform fmt & validate
+    name: Terraform fmt, validate & test
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: terraform/private-windows-vm
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: "~1.13"
       - name: Format check
@@ -26,15 +26,53 @@ jobs:
         run: terraform init -backend=false -input=false
       - name: Validate
         run: terraform validate
+      - name: Unit tests (mocked providers, no Azure needed)
+        run: terraform test
+
+  tflint:
+    name: TFLint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: terraform-linters/setup-tflint@v6
+      - name: Init plugins
+        run: tflint --init --config="$GITHUB_WORKSPACE/.tflint.hcl"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Lint
+        run: tflint --recursive --config="$GITHUB_WORKSPACE/.tflint.hcl" --format=compact
+
+  checkov:
+    name: Checkov security scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run Checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: terraform
+          config_file: .checkov.yaml
+          output_format: cli,sarif
+          output_file_path: console,results.sarif
+          soft_fail: true
+      - name: Upload results to GitHub Security tab
+        if: always()
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: results.sarif
 
   ansible:
-    name: Ansible lint
+    name: Ansible syntax & lint
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: terraform/private-windows-vm/ansible
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

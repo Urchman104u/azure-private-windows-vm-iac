@@ -1,0 +1,5 @@
+# Normalise line endings in the repo to LF (stops CRLF warnings on Windows)
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
