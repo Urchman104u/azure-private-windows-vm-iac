@@ -1,0 +1,6 @@
+---
+# ansible-lint configuration
+skip_list:
+  # Role variables use the shorter "java_21_" prefix (and a shared "rollback"
+  # flag used across roles) instead of the full "java_21_config_" role name.
+  - var-naming[no-role-prefix]

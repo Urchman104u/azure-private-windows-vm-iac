@@ -1,0 +1,9 @@
+# Checkov configuration. Every skip is a documented, deliberate trade-off.
+framework:
+  - terraform
+skip-check:
+  # VM extensions are used on purpose (WinRM HTTPS bootstrap for Ansible).
+  - CKV_AZURE_50
+  # Encryption at host needs a subscription-level feature registration;
+  # platform-managed disk encryption is on by default. See README > Roadmap.
+  - CKV_AZURE_151
