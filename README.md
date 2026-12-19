@@ -142,9 +142,7 @@ The main cost drivers while deployed are the **VM compute** (billed only while r
 - Run `terraform destroy` when you're done. Shutdown stops compute charges, but the disk and NAT gateway still bill.
 - Set `create_nat_gateway = false` if you reuse a network that already has egress.
 
-## Proof it runs
 
-Screenshots from a real deployment are in [`docs/screenshots/`](docs/screenshots/).
 
 <!--
 ![Plan with safety switch](docs/screenshots/01-terraform-plan-safety-switch.png)
